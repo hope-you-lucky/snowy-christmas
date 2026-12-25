@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#03102d">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="一棵圣诞树，一场为你落下的雪。">
+  <title>Merry christmas 🎄</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%230e6046' d='M20 2 2 37h36Z'/%3E%3Ccircle fill='%23ffcf66' cx='20' cy='6' r='5'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="winter.webp">
+  <link rel="preload" as="image" href="fir.webp">
+  <style>
+  * {box-sizing:border-box}
+  html,body {height:100%;margin:0;overflow:hidden;background:#04102b}
+  #card {position:fixed;inset:0;overflow:hidden;isolation:isolate;background:linear-gradient(#03122e 3%,#093067 47%,#4972ac 70%,#172f63 85%,#04102b);-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+  #card:focus-visible {outline:2px solid #fff2be;outline-offset:-3px}
+  img,canvas {position:absolute;pointer-events:none;display:block}
+  #winter {width:100%;width:max(100%,min(171vh,277vw));height:113%;left:50%;bottom:0;transform:translateX(-50%)}
+  .shade {position:absolute;inset:0;background:linear-gradient(to bottom,rgba(1,8,23,.16),transparent 44%,transparent 68%,rgba(4,19,59,.07) 74%,rgba(4,19,54,.64) 84%,rgba(2,11,36,.93)),radial-gradient(ellipse at 50% 45%,transparent 48%,rgba(0,6,28,.25))}
+  #fallback{position:absolute;inset:0;animation:still 7s step-end both}
+  @keyframes still {from{opacity:0}to{opacity:1}}
+  #fir,#presents,#wish {left:50%;transform:translateX(-50%);height:auto}
+  #fir{width:min(66vh,125vw);bottom:17%}
+  #presents{width:min(53vh,100vw);bottom:21%}
+  #wish{width:min(88vw,72vh);top:87%;transform:translate(-50%,-50%)}
+  #scene {inset:0;width:100%;height:100%}
+  .ready #fallback{visibility:hidden}
+  .static #fallback{animation:none}
+  </style>
+</head>
+<body>
+  <main id="card" role="button" tabindex="0" aria-label="Merry christmas，历历。点一下看烟花，轻点祝福重播。">
+    <img id="winter" src="winter.webp" alt="" fetchpriority="high">
+    <div class="shade"></div>
+    <div id="fallback">
+      <img id="fir" src="fir.webp" alt="圣诞树">
+      <img id="presents" src="parcels.svg" alt="">
+      <img id="wish" src="title.svg" alt="Merry christmas，历历">
+    </div>
+    <canvas id="scene" aria-hidden="true"></canvas>
+  </main>
+  <noscript><style>#fallback{animation:none}</style></noscript>
+  <script src="snow.js" onerror="document.getElementById('card').className='static'"></script>
+</body>
+</html>
